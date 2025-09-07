@@ -8,3 +8,10 @@
 7. Install the packages we're using with: `pip install -r requirements.txt`
 8. Copy .env.sample to .env and update its vars
 9. Create a new feature branch and start coding
+
+#### Helpful startup commands
+`./manage.py createsuperuser`: Set up an initial superuser to use for yourself
+`./manage.py loaddata users orgs consortiums memberships`: Installs some test data
+`./manage.py runserver`: Run a development server on your machine, accessible at localhost:8000
+
+
