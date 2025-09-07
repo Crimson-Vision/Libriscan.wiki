@@ -11,7 +11,7 @@
 
 #### Helpful startup commands
 - `./manage.py createsuperuser`: Set up an initial superuser to use for yourself
-- `./manage.py loaddata users orgs consortiums memberships`: Installs some test data
+- `./manage.py loaddata orgs consortiums memberships`: Installs some test data
 - `./manage.py runserver`: Run a development server on your machine, accessible at localhost:8000
 
 
