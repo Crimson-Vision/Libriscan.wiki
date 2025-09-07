@@ -10,8 +10,8 @@
 9. Create a new feature branch and start coding
 
 #### Helpful startup commands
-`./manage.py createsuperuser`: Set up an initial superuser to use for yourself
-`./manage.py loaddata users orgs consortiums memberships`: Installs some test data
-`./manage.py runserver`: Run a development server on your machine, accessible at localhost:8000
+- `./manage.py createsuperuser`: Set up an initial superuser to use for yourself
+- `./manage.py loaddata users orgs consortiums memberships`: Installs some test data
+- `./manage.py runserver`: Run a development server on your machine, accessible at localhost:8000
 
 
