@@ -3,3 +3,4 @@
 - [Ruff](https://docs.astral.sh/ruff/) - linting and formatting
 - [Pipreqs](https://pypi.org/project/pipreqs/) - generate requirements.txt
 - [Awesome Django](https://awesomedjango.org/) - curated list of Django things
+- [HTMX examples](https://htmx.org/examples/) - Boilerplate HTMX for common web page functions
