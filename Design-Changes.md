@@ -1,0 +1,2 @@
+This page is for tracking changes to the design from the summer project proposal
+- Moved from a multi-tenant approach allowing multiple possible consortium users to one with a single host. (Simplifies design, aligns scope with currently-known use)
