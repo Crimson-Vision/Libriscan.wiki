@@ -19,3 +19,10 @@ Libriscan/              <-- project root
 The `biblios` directory is our main app, and any code related to libraries/consortiums, users, collections, documents, etc. will be here. The name "biblios" isn't meaningful except as a namespace. I chose it because it would be less confusing than something like 'library' or 'collection'.
 
 We may end up wanting a second app for the text extraction service, TBD.
+
+### INSTALLED_APPS
+This is a list in settings.py of additional apps used by the `libriscan` project. Many are just for core Django functionality like the admin page or sessions. Here are the additional ones we've added and what they're used for:
+- localflavor: Adds some localization features. Specifically, the USStateField and list of states we're using on the Organization model.
+- django_htmx: Gives a template tag to insert HTMX into the templates, and middleware that lets adds HTMX info to the request
+- rules: The django-rules app. Used for our RBAC
+- biblios: Our custom application
