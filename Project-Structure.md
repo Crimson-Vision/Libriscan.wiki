@@ -22,9 +22,14 @@ We may end up wanting a second app for the text extraction service, TBD.
 
 ### INSTALLED_APPS
 This is a list in settings.py of additional apps used by the `libriscan` project. Many are just for core Django functionality like the admin page or sessions. Here are the additional ones we've added and what they're used for:
-- localflavor: Adds some localization features. Specifically, the USStateField and list of states we're using on the Organization model.
-- whitenoise: Improved static file serving/caching
-- django_htmx: Gives a template tag to insert HTMX into the templates, and middleware that lets adds HTMX info to the request
-- rules: The django-rules app. Used for our RBAC
-- biblios: Our custom application
+
+|App|Purpose|
+|-----|------|
+|localflavor|Adds some localization features; specifically, the USStateField and list of states we're using on the Organization model|
+|whitenoise|Improved static file serving/caching|
+|django_htmx|Gives a template tag to insert HTMX into the templates, and middleware that lets adds HTMX info to the request|
+|rules|The django-rules app. Used for our RBAC|
+|biblios|Our custom application|
+ 
+
 
