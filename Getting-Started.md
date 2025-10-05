@@ -18,7 +18,7 @@
 #### Docker via Linux server
 Here's how to set up a Libriscan instance running on a bare server. These instructions are specific to EC2 but can be generalized to a physical machine or other cloud provider.
 - Create the server instance.
-  - Use any x86_64 instance type for now. Amd64 support will come later.
+  - Use any instance type; recommendation would be to use an amd64 architecture and select a cheap Graviton type like t3g.
   - Select encryption on the storage volume.
   - The usual security: public access to 80/443, allow access on 22 to your IP if you intend to use an SSH client
 - Create a public static IP address via Elastic IP, and associate it with the instance
