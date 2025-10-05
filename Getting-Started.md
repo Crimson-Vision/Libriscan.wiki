@@ -15,4 +15,41 @@
 - `./manage.py runserver`: Run a development server on your machine, accessible at localhost:8000
 - `docker exec -ti libriscan bash`: Enter a terminal on a running Libriscan Docker container
 
+#### Docker via Linux server
+Here's how to set up a Libriscan instance running on a bare server. These instructions are specific to EC2 but can be generalized to a physical machine or other cloud provider.
+- Create the server instance.
+  - Use any x86_64 instance type for now. Amd64 support will come later.
+  - Select encryption on the storage volume.
+  - The usual security: public access to 80/443, allow access on 22 to your IP if you intend to use an SSH client
+- Create a public static IP address via Elastic IP, and associate it with the instance
+- Connect via SSH or EC2 Instance Connect
+- From the terminal, run the following commands:
+```bash
+sudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+sudo sed -i 's/$releasever/9/g' /etc/yum.repos.d/docker-ce.repo
+sudo dnf -y install docker-ce
+sudo systemctl enable --now docker
+sudo usermod -a -G docker ec2-user
+```
+- Log out of the terminal, and reconnect. 
+- Run the command `docker ps`. You should see a table of running Docker containers, which currently will be empty.
+- In your home directory:
+  - `nano compose.yaml`, and copy the contents of the [sample Compose file](https://github.com/Crimson-Vision/Libriscan/blob/main/sample-config/compose.yaml).
+  - `mkdir -p appdata/libriscan`
+  - In a Python interpreter (`python3` etc), generate a secure secret key:
+```python
+import secrets
+print(secrets.token_urlsafe(64))
+```
+  - `nano appdata/libriscan/.env`, and add the following lines:
+```
+DJANGO_ALLOWED_HOSTS = <your_host_domain>
+DJANGO_TRUSTED_ORIGINS = <https://your_host_domain>
+DJANGO_DEBUG = False
+DJANGO_SECRET_KEY = <the key your generated in the last step>
+```
+
+
+
+
 
