@@ -33,23 +33,21 @@ sudo usermod -a -G docker ec2-user
 ```
 - Log out of the terminal, and reconnect. 
 - Run the command `docker ps`. You should see a table of running Docker containers, which currently will be empty.
-- In your home directory:
+- In your home directory, set up the config files:
   - `nano compose.yaml`, and copy the contents of the [sample Compose file](https://github.com/Crimson-Vision/Libriscan/blob/main/sample-config/compose.yaml).
   - `mkdir -p appdata/libriscan`
   - In a Python interpreter (`python3` etc), generate a secure secret key:
-```python
-import secrets
-print(secrets.token_urlsafe(64))
-```
+  ```python
+  import secrets
+  print(secrets.token_urlsafe(64))
+  ```
   - `nano appdata/libriscan/.env`, and add the following lines:
-```
-DJANGO_ALLOWED_HOSTS = <your_host_domain>
-DJANGO_TRUSTED_ORIGINS = <https://your_host_domain>
-DJANGO_DEBUG = False
-DJANGO_SECRET_KEY = <the key your generated in the last step>
-```
-
-
-
-
-
+  ```
+  DJANGO_ALLOWED_HOSTS = <your_host_domain>
+  DJANGO_TRUSTED_ORIGINS = <https://your_host_domain>
+  DJANGO_DEBUG = False
+  DJANGO_SECRET_KEY = <the key you generated in the last step>
+  ```
+  - `mkdir -p appdata/caddy/caddy`
+  - `nano appdata/caddy/caddy/Caddyfile`, and copy the contents of the sample Caddyfile. Update the domain as required.
+- run `docker compose up -d`
