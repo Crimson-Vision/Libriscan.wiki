@@ -50,4 +50,5 @@ sudo usermod -a -G docker ec2-user
   ```
   - `mkdir -p appdata/caddy/caddy`
   - `nano appdata/caddy/caddy/Caddyfile`, and copy the contents of the sample Caddyfile. Update the domain as required.
+  - `nano appdata/libriscan/gunicorn.conf.py` and copy the sample Gunicorn config
 - run `docker compose up -d`
