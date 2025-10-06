@@ -53,4 +53,6 @@ sudo usermod -a -G docker ec2-user
   - `nano appdata/caddy/caddy/Caddyfile`, and copy the contents of the sample Caddyfile. Update the domain as required.
   - `nano appdata/libriscan/gunicorn.conf.py` and copy the sample Gunicorn config
 - run `docker compose up -d`
+- Once the containers are running, type `docker compose exec -ti libriscan bash` to enter that container.
+- `./manage.py createsuperuser` to create your superuser account.
 - When you want to update your containers to their current version, run `docker compose pull` and then `docker compose up -d` again.
