@@ -35,6 +35,7 @@ sudo usermod -a -G docker ec2-user
 - Run the command `docker ps`. You should see a table of running Docker containers, which currently will be empty.
 - In your home directory, set up the config files:
   - `nano compose.yaml`, and copy the contents of the [sample Compose file](https://github.com/Crimson-Vision/Libriscan/blob/main/sample-config/compose.yaml).
+    - The sample file uses the _crimson-vision/libriscan:main_ image by default, which is the latest production release. If you want the current stage/testing branch instead, change _:main_ to _:stage_.
   - `mkdir -p appdata/libriscan`
   - In a Python interpreter (`python3` etc), generate a secure secret key:
   ```python
@@ -52,3 +53,4 @@ sudo usermod -a -G docker ec2-user
   - `nano appdata/caddy/caddy/Caddyfile`, and copy the contents of the sample Caddyfile. Update the domain as required.
   - `nano appdata/libriscan/gunicorn.conf.py` and copy the sample Gunicorn config
 - run `docker compose up -d`
+- When you want to update your containers to their current version, run `docker compose pull` and then `docker compose up -d` again.
