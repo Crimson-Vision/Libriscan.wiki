@@ -30,6 +30,6 @@ This is a list in settings.py of additional apps used by the `libriscan` project
 |django_htmx|Gives a template tag to insert HTMX into the templates, and middleware that lets adds HTMX info to the request|
 |rules|The django-rules app. Used for our RBAC|
 |biblios|Our custom application|
- 
-
+|huey.contrib.djhuey|Integration with Huey for background processing|
+|simple_history|Audit history|
 
