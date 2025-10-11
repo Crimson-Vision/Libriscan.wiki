@@ -36,6 +36,7 @@ sudo usermod -a -G docker ec2-user
 - In your home directory, set up the config files:
   - `nano compose.yaml`, and copy the contents of the [sample Compose file](https://github.com/Crimson-Vision/Libriscan/blob/main/sample-config/compose.yaml).
     - The sample file uses the _crimson-vision/libriscan:main_ image by default, which is the latest production release. If you want the current stage/testing branch instead, change _:main_ to _:stage_.
+    - The volumes for each service need to look for their host directors in the user's home directory, or you'll get permission errors. Make sure that instead of `/opt/appdata/xyz`, each service mounts a volume from `- ~/appdata/xyz` instead.
   - `mkdir -p appdata/libriscan`
   - In a Python interpreter (`python3` etc), generate a secure secret key:
   ```python
