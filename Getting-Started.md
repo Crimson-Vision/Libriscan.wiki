@@ -45,10 +45,10 @@ sudo usermod -a -G docker ec2-user
   ```
   - `nano appdata/libriscan/.env`, and add the following lines:
   ```
-  DJANGO_ALLOWED_HOSTS = <your_host_domain>
-  DJANGO_TRUSTED_ORIGINS = <https://your_host_domain>
-  DJANGO_DEBUG = False
-  DJANGO_SECRET_KEY = <the key you generated in the last step>
+  LB_ALLOWED_HOSTS = <your_host_domain>
+  LB_TRUSTED_ORIGINS = <https://your_host_domain>
+  LB_DEBUG = False
+  LB_SECRET_KEY = <the key you generated in the last step>
   ```
   - `mkdir -p appdata/caddy/caddy`
   - `nano appdata/caddy/caddy/Caddyfile`, and copy the contents of the sample Caddyfile. Update the domain as required.
