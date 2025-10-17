@@ -8,6 +8,7 @@
 7. Install the packages we're using with: `pip install -r requirements.txt`
 8. Copy .env.sample to .env and update its vars
 9. Create a new feature branch and start coding
+
 Keep in mind that there are two processes that need to run for the app to fully function: the normal Django server (the runserver command or Gunicorn) and the background task processor, Huey. The Django server will mostly work without Huey, but things like the text extraction won't happen until you start Huey alongside it.
 
 #### Helpful startup commands
