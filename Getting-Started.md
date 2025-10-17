@@ -8,6 +8,7 @@
 7. Install the packages we're using with: `pip install -r requirements.txt`
 8. Copy .env.sample to .env and update its vars
 9. Create a new feature branch and start coding
+Keep in mind that there are two processes that need to run for the app to fully function: the normal Django server (the runserver command or Gunicorn) and the background task processor, Huey. The Django server will mostly work without Huey, but things like the text extraction won't happen until you start Huey alongside it.
 
 #### Helpful startup commands
 - `./manage.py createsuperuser`: Set up an initial superuser to use for yourself
@@ -15,6 +16,7 @@
 - `./manage.py runserver`: Run a development server on your machine, accessible at localhost:8000
 - `./manage.py run_huey`: Run the task processor
 - `docker exec -ti libriscan bash`: Enter a terminal on a running Libriscan Docker container
+
 
 #### Docker via Linux server
 Here's how to set up a Libriscan instance running on a bare server. These instructions are specific to EC2 but can be generalized to a physical machine or other cloud provider.
