@@ -1,5 +1,48 @@
 ## Extractors
-todo
+
+You can create a new extractor for any external service that can take an image as input and return a text response, as long as a few things are true:
+- The service has an API that can be called programmatically within Python. This is probably a REST API for a cloud service, but a Python library can work too.
+- The response is broken out into discrete objects representing each identified word.
+- Each word object has spatial data representing where it is found in the image; you will need to be able to convert that into the top-left and bottom-right corners of the word’s bounding box, expressed as percentages of the page size.
+- Each word has a line number and position, or you can derive them from other data in the response.
+
+### Methods
+New extractors are subclasses of `biblios.services.extractors.BaseExtractor`. Running extraction calls `Extractor.get_words()`, which should not be overridden. It uses the following methods in this order:
+1. `__get_extraction__() -> response: list[items]` \*
+   - Responsible for submitting the Page image to an external service and receiving the response.
+   - You **must** provide this method. 
+   - Return a list of items from the response but do not perform any processing on them. 
+2. `__filter__(response: list[items]) -> tuple[list[words], list[lines], list[others]]`
+   - Responsible for separating word and line objects in the response from anything else the external service provides. 
+   - Must return a list of words; may return a list of line objects and a list of any other objects you want to retain, or an empty list for either if your service does not provide them.
+3. `__process_lines__(lines: list[lines]) -> any container type`
+   - Responsible for any processing that should take place to make line objects usable for your extraction process. 
+   - The AWS extractor uses this method to reverse Textract’s line:word relationships, for example. 
+   - Must return a container but in whatever format is appropriate for your needs.
+4. `__process_others__(lines: list[others]) -> any container type`
+   - Responsible for any processing that should take place to make the non-word, non-line objects usable for your extraction process. 
+   - Must return a container but in whatever format is appropriate for your needs.
+5. `__generate_line_numbers__(container[lines]) -> list[int]`
+   - Responsible for creating the list of line numbers that each text block will be placed in. 
+   - The input is taken from the output from `__process_lines__`. You must generate a list of distinct line numbers based on the actual observed values. 
+   - Must return a sorted list of those values.
+6. `__clean_block__(str: word) -> TextBlock`
+   - Responsible for safely creating a new TextBlock from a word object. 
+   - **Do not override this method**. It’s a wrapper for the next method that performs universal safety transformations that are required for any service.
+7. `__create_text_block__(Object: word) -> TextBlock` 
+   - Responsible for the actual generation of a TextBlock from a word object. 
+   - You **must** provide this method.
+   - You must perform any field-level transformation logic here. 
+   - Note that spelling suggestions are generated already available to you as `self.spelling_candidates[‘word’]`.
+   - Must return a new unsaved instance of a TextBlock. (Note that the base method does not do this, but any subclass must.)
+
+Only the `__get_extraction__` and `__create_text_block__` are strictly required. You can provide the other methods as appropriate depending on what transformations are helpful to perform outside of the individual word object.
+
+### Missing Data
+Depending on your extraction service, you might not have every field required to create a TextBlock.
+- The `text_type` and `confidence` fields do not have a strong functional impact and can be set arbitrarily if your service does not provide equivalent data in the response.
+- The `line` and `number` fields can have an impact on page editing functionality and text exports, and you should attempt to infer values for them if the service does not provide them. Having absolute values is functionally less important than their relative values to each other -- if your sequence of word positions on a line is 3, 8, 42, the words will be placed consecutively without gaps in the text.
+- The four coordinate fields (`geo_x_0`, etc.) are critical for PDF export. You will not be able to render text-accurate PDFs without these, but word editing and text export should still work. Be sure to transform them from absolute to relative units if necessary.
 
 ## Suggestions
 todo
