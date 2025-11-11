@@ -1,6 +1,6 @@
 ## Extractors
 
-You can create a new extractor for any external service that can take an image as input and return a text response, as long as a few things are true:
+You can create a new extractor for any external service that can take an image saved in your media storage as input and return a text response, as long as a few things are true:
 - The service has an API that can be called programmatically within Python. This is probably a REST API for a cloud service, but a Python library can work too.
 - The response is broken out into discrete objects representing each identified word.
 - Each word object has spatial data representing where it is found in the image; you will need to be able to convert that into the top-left and bottom-right corners of the word’s bounding box, expressed as percentages of the page size.
