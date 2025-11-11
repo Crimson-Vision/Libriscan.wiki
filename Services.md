@@ -6,7 +6,7 @@ todo
 
 ## Exporters
 ### PDF
-`biblios.services.exporters.export_pdf(doc: Document, use_image:Bool)`
+`biblios.services.exporters.export_pdf(doc: Document, use_image: Bool)`
 
 The `export_pdf()` function converts the Page and TextBlock data of a Document into a text-searchable PDF.
 
@@ -38,4 +38,15 @@ Each word is rendered on the page as text, using its spatial position, the calcu
 
 The method Pymupdf uses to render the text starts from the bottom-left corner rather than the top-left that the TextBlock has. To determine the correct starting point, we add the font size to the top Y coordinate, which offsets it down. We do have the bottom Y coordinate from the bottom-right corner, but can’t use it for this: characters with descenders that go below the body (like “g” or “p”) push the word’s bounding box further down than the actual text line should be.
 
+#### Output
 After all pages have been created and all words have been rendered, the PDF object is saved to an IO buffer, and returned as a Django FileResponse for the user to download.
+
+### Text
+`biblios.services.exporters.export_text(doc: Document)`
+
+The `export_text()` function converts the Page and TextBlock data of a Document into a plain-text file. It requires the Document as its input.
+
+The function loops through each Page in the Document. For each one, it collects a list of each TextBlock that has a `print_control` status of 'Include', and inserts a newline when it detects that the current word has a new value of `line` from the prior one. Once all the words have been collected, they are concatenated using Python's standard `str.join` method. 
+
+#### Output
+The full concatenated string is saved to an IO buffer and returned as a Django FileResponse for the user to download.
