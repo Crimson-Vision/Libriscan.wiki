@@ -60,4 +60,5 @@ sudo usermod -a -G docker ec2-user
 - run `docker compose up -d`
 - Once the containers are running, type `docker compose exec -ti libriscan bash` to enter that container.
 - `./manage.py createsuperuser` to create your superuser account.
+- `./manage.py shell < setup_staff_group.py` to grant access to the data within the admin page.
 - When you want to update your containers to their current version, run `docker compose pull` and then `docker compose up -d` again.
