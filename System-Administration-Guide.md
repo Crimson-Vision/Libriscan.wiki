@@ -10,7 +10,7 @@ You create and manage Organizations through Libriscan’s backend Admin interfac
 - Primary: Indicates that this organization is responsible for hosting and managing the application. Only one organization in the system can be marked primary. More information below.
 - Contact: An email address where users can reach the organization for support or other questions.
 
-<img width="1212" height="438" alt="image" src="https://github.com/user-attachments/assets/7680f780-8a38-409c-bc1a-329454a2c27a" />
+<img width="auto" alt="image" src="https://github.com/user-attachments/assets/7680f780-8a38-409c-bc1a-329454a2c27a" />
 
 ### Primary
 The first organization you should configure in Libriscan is a primary organization. This will represent the organization that is responsible for maintaining the application and its infrastructure.
