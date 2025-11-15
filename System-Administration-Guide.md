@@ -39,7 +39,7 @@ The Crimson Vision team cannot offer complete guidance here, but there are a few
 
 #### Create an API user
 Navigate to AWS's IAM console and click into the Users section. Create a new one. This is not intended to be used directly by a human, so do _not_ grant it access to the management console.
-<img width="1228" height="574" alt="image" src="https://github.com/user-attachments/assets/22c80eee-ba4e-4595-9977-715b05adce61" />
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/22c80eee-ba4e-4595-9977-715b05adce61" />
 
 #### Create a group to set permissions
 On the next page of the wizard, leave the Permissions options as 'Add user to group'. Groups are a convenient way to manage permissions; you'll create one that can _only_ use Textract.
