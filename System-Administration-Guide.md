@@ -72,7 +72,7 @@ In the Libriscan application's Admin site, navigate to the Organization record t
 
 The organization is now configured to use Textract, and can extract text from page images in the frontend.
 
-#### Multi-tenant considerations
+### Multi-tenant considerations
 
 For multi-tenant installations (a central IT group hosting the application for multiple organizations), each organization could have their own account and follow these steps, or the IT group could manage a single account and its billing, and each organization has their own user. The Libriscan application will require each organization to have their own access key with the provider; anything else depends entirely on what will work best for you administratively. 
 
