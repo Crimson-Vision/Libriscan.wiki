@@ -45,26 +45,26 @@ Navigate to AWS's IAM console and click into the Users section. Create a new one
 On the next page of the wizard, leave the Permissions options as 'Add user to group'. Groups are a convenient way to manage permissions; you'll create one that can _only_ use Textract.
 
 If this is the first time you've configured Textract access, click 'Create group'. Give the group a meaningful name, and search for the policy `AmazonTextractFullAccess`. Select this option and nothing else, and then click 'Create user group'.
-<img width="1228" height="819" alt="image" src="https://github.com/user-attachments/assets/aeaa8fa6-b5dd-44b6-93ad-3da6899f2953" />
+<img width="auto" alt="image" src="https://github.com/user-attachments/assets/aeaa8fa6-b5dd-44b6-93ad-3da6899f2953" />
 
 Back on the Set Permissions page, select the Textract group and nothing else. Click next.
-<img width="1228" height="819" alt="image" src="https://github.com/user-attachments/assets/068f580a-75f6-4fdd-9235-7ae0343adc24" />
+<img width="auto" alt="image" src="https://github.com/user-attachments/assets/068f580a-75f6-4fdd-9235-7ae0343adc24" />
 
 The Review step in the wizard should look basically like this. Click 'Create user' once you're satisfied.
-<img width="1228" height="785" alt="image" src="https://github.com/user-attachments/assets/b80f334b-95fe-43ef-ad7a-79bc14c25636" />
+<img width="auto" alt="image" src="https://github.com/user-attachments/assets/b80f334b-95fe-43ef-ad7a-79bc14c25636" />
 
 #### Create an API access key
 On the Users page, click into the user you just created. In the Summary, you'll a section for Access keys, which is currently blank. Click 'Create access key'. (If AWS no longer looks like this, you can also find access keys under the Security Credentials tab.)
-<img width="1228" height="362" alt="image" src="https://github.com/user-attachments/assets/36129d75-5bbc-40fd-a0b1-801b1c8972cc" />
+<img width="auto" alt="image" src="https://github.com/user-attachments/assets/36129d75-5bbc-40fd-a0b1-801b1c8972cc" />
 
 In the access key wizard, select the "Application running outside AWS" use case.
-<img width="1025" height="995" alt="image" src="https://github.com/user-attachments/assets/c8cad3b5-3f1d-423c-ae3b-692ad9c69bcb" />
+<img width="auto" alt="image" src="https://github.com/user-attachments/assets/c8cad3b5-3f1d-423c-ae3b-692ad9c69bcb" />
 
 Enter a description for the key. It should be descriptive enough that you can identify which key it is, where it's used, and what it allows, even if you only saw this description on its own. Then click 'Create access key'.
-<img width="1042" height="441" alt="image" src="https://github.com/user-attachments/assets/5c9e1b7e-9ad0-4abd-9e60-50a47b6eae9b" />
+<img width="auto" alt="image" src="https://github.com/user-attachments/assets/5c9e1b7e-9ad0-4abd-9e60-50a47b6eae9b" />
 
 The key is composed of two pieces of data: the access key identifier, and its secret key. This step is the only time you will be able to see or download the secret. It's not a bad idea to save it locally but it does come with some risks; if your organization doesn't have a specific security policy for API keys, treat it as if it were a user ID and password to a sensitive business account.
-<img width="1033" height="703" alt="image" src="https://github.com/user-attachments/assets/7a4a7743-d77e-48bd-b1cb-163c0f1a393a" />
+<img width="auto" alt="image" src="https://github.com/user-attachments/assets/7a4a7743-d77e-48bd-b1cb-163c0f1a393a" />
 
 #### Add the key to a Cloud Service
 In the Libriscan application's Admin site, navigate to the Organization record this key is for. In the Cloud Service section, select 'Amazon Web Services' as the service. Enter the access key as the Client ID, and the secret key as the Client Secret. Save the page.
