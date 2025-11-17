@@ -192,7 +192,7 @@ Once all required information is entered, click one of the save options at the b
 * Save and add another: Saves the user and opens a new blank form
 * Save and continue editing: Saves the user and keeps the current form open for further editing
 
-###: 4.3 Add a User Role
+### 4.3 Add a User Role
 
 After creating the user account, you need to assign them a role within an organization.
 
