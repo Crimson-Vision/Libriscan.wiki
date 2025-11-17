@@ -135,7 +135,9 @@ docker-compose up
 ```
 Configure environment variables for API keys (e.g., AWS Textract).
 
-## 4. User Roles and Access Control
+## 4. User Administration Guide
+
+This guide walks administrators through creating new user accounts and assigning user roles in the Libriscan Administration system, so that users can access one or more organizations and/or assist in the /admin section.
 
 ### 4.1 Role Types and Permissions
 - **Admin:** Full control over collections, users, and configurations (e.g., edit documents, manage roles).
@@ -144,8 +146,87 @@ Configure environment variables for API keys (e.g., AWS Textract).
 - **Reviewer:** Focused on QA tasks, such as correcting text and metadata.
 Roles are scoped to libraries or consortiums (e.g., Merrimack Valley Library Consortium).
 
-### 4.2 Assigning Roles
+### 4.2 How to Create a New User Account
+
 Access the admin portal at `/admin`. Navigate to "User Roles" and assign roles to users. A user can have multiple roles across entities.
+
+1. From the Libriscan Admin dashboard, locate the BIBLIOS section in the left sidebar
+2. Find Users in the list (it will be highlighted in yellow when selected)
+3. Click the + Add button next to Users
+
+#### Fill in User Details
+
+On the "Add user" form, complete the following fields:
+
+#### Basic Information:
+
+* First name: Enter the user's first name
+* Last name: Enter the user's last name
+* Email address: Enter the user's email address (this will be their login)
+
+#### Password Requirements:
+
+* Password: Enter a password that meets the following criteria:
+* Cannot be too similar to personal information
+* Must contain at least 8 characters
+* Cannot be a commonly used password
+* Cannot be entirely numeric
+* Password confirmation: Re-enter the same password for verification
+
+#### User Status:
+
+* Staff status: Check this box if the user should be able to log into the admin site. This will allow the user to create new users and manage other types of data.
+* Active: Check this box to designate the user as active (uncheck to disable the account instead of deleting)
+
+#### Groups (Optional):
+
+If the new user is part of the admin staff, it must have the “Libriscan Admin Staff” group assigned as well.
+* Select the Libriscan Admin Staff group from the "Available groups" list
+* Click the arrow button to move it to "Chosen groups"
+
+#### Save the User
+
+Once all required information is entered, click one of the save options at the bottom:
+
+* SAVE: Saves the user and returns to the user list
+* Save and add another: Saves the user and opens a new blank form
+* Save and continue editing: Saves the user and keeps the current form open for further editing
+
+###: 4.3 Add a User Role
+
+After creating the user account, you need to assign them a role within an organization.
+
+1. From the left sidebar, locate User roles under the BIBLIOS section
+2. Click the + Add button next to User roles. _Alternatively, you can click on "User roles" to view the list and then click the ADD USER ROLE button in the top right corner._
+
+#### Configure the User Role
+
+On the "Add user role" form
+
+1. User: Select the user account from the dropdown menu (e.g., user@domain.com)
+1. Organization: Select the organization the user will be associated with (e.g., Amesbury Public Library)
+1. Role: Select the appropriate role from the dropdown (e.g., Archivist, Editor)
+
+#### Save the User Role
+
+Click one of the save options:
+
+* SAVE: Saves the user role and returns to the user roles list
+* Save and add another: Saves and opens a new form to add another user role
+* Save and continue editing: Saves and keeps the current form open
+
+#### Additional Notes
+* Multiple Roles: A single user can have multiple roles across different organizations. Simply repeat Step 3 to add additional user roles.
+* Editing Users: To modify an existing user's information, go to the Users list and click the user's email address.
+* Editing User Roles: To modify existing user roles, go to the User Roles list and click on the role you want to change.
+* Remove All Groups/Permissions: Use the "Remove all groups" or "Remove all user permissions" options to quickly clear selections.
+
+#### Summary
+The complete workflow for adding a new user is:
+1. Login to /admin with admin credentials
+2. Create User Account: Navigate to Users > Add > Fill in details > Save
+3. Assign User Role: Navigate to User roles > Add > Select user, organization, and role > Save
+The user will now be able to log in with their email address and password and access resources based on their assigned role and organization.
 
 ## 5. User Interface Overview
 
