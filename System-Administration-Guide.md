@@ -35,27 +35,6 @@ We provide a [sample Compose file](https://github.com/Crimson-Vision/Libriscan/b
 3. Run `./manage.py createsuperuser` and follow the steps to create your superuser account.
 4. Run `./manage.py shell < setup_staff_group.py` to set up access for staff users within the admin page.
 
-## Backups
-It's easiest to just back up the entire `~/appdata` directory, since it is only used for persistent file storage. If you need per-file backup targets, here are the critical configuration and business data locations:
-- Docker: `compose.yaml`
-- Libriscan: In `~/appdata/libriscan`, the `.env` file, `db.sqlite3`, `gunicorn.conf.py`, and any uploaded media files. 
-- Caddy: `~/appdata/caddy/caddy/Caddyfile`
-- Huey: `~/appdata/libriscan/task_queue.db`, though the impact of not backing this up is small.
-
-Libriscan and Caddy have log files in their directories as well, which you may or may not choose to back up.
-
-## Data Recovery
-In a disaster recovery scenario that involves data loss or requires a rebuild/replacement of the Docker host server, take the following steps once the server has been stabilized:
-
-1. Reinstall Docker and Docker Compose, if necessary
-1. Restore the current backup of compose.yaml to its previous location (under the reference implementation, this is the operating user’s home directory)
-1. Restore the current backup of the appdata directory to its previous location (again, this is the user home directory under the reference implementation)
-  1. You might need to use `chown` to grant the operating user ownership of the restored files, for example if your backup/restore procedure preserves file permissions and the user in your new system has a different UID than in the old one.
-1. Run the command `docker compose up -d` to download the images used in your Compose file and rebuild the system
-
-These steps will recreate the Libriscan system with a data state as of your current backup. The Libriscan database file is found within the appdata volume, so no user creation or permissions management is necessary as it would be in a new installation.
-This procedure is applicable in non-disaster scenarios as well, such as when migrating your Libriscan system to a new host server.
-
 ## Configuring Organizations
 
 An Organization within Libriscan represents a real-world group that will work with the application, such as a library or museum. If you have multiple groups using the system, each one should have its own Organization record. Ultimately, every document within Libriscan must belong to an organization, and users are granted access to them through their specific user/organization roles.
@@ -136,10 +115,26 @@ For multi-tenant installations (a central IT group hosting the application for m
 
 Note that only "staff" users will be able to set the cloud service on the Organization record, and in a multi-tenant installation the organization staff are likely to require the IT group to assist with that part regardless of who owns the cloud account.
 
+## Backups
+It's easiest to just back up the entire `~/appdata` directory, since it is only used for persistent file storage. If you need per-file backup targets, here are the critical configuration and business data locations:
+- Docker: `compose.yaml`
+- Libriscan: In `~/appdata/libriscan`, the `.env` file, `db.sqlite3`, `gunicorn.conf.py`, and any uploaded media files. 
+- Caddy: `~/appdata/caddy/caddy/Caddyfile`
+- Huey: `~/appdata/libriscan/task_queue.db`, though the impact of not backing this up is small.
 
- 
+Libriscan and Caddy have log files in their directories as well, which you may or may not choose to back up.
 
+## Data Recovery
+In a disaster recovery scenario that involves data loss or requires a rebuild/replacement of the Docker host server, take the following steps once the server has been stabilized:
 
+1. Reinstall Docker and Docker Compose, if necessary
+1. Restore the current backup of compose.yaml to its previous location (under the reference implementation, this is the operating user’s home directory)
+1. Restore the current backup of the appdata directory to its previous location (again, this is the user home directory under the reference implementation)
+  1. You might need to use `chown` to grant the operating user ownership of the restored files, for example if your backup/restore procedure preserves file permissions and the user in your new system has a different UID than in the old one.
+1. Run the command `docker compose up -d` to download the images used in your Compose file and rebuild the system
+
+These steps will recreate the Libriscan system with a data state as of your current backup. The Libriscan database file is found within the appdata volume, so no user creation or permissions management is necessary as it would be in a new installation.
+This procedure is applicable in non-disaster scenarios as well, such as when migrating your Libriscan system to a new host server.
 
 
 
