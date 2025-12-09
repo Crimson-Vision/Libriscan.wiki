@@ -23,7 +23,7 @@ There’s not much functionality enabled in v1.0 by being the primary organizati
 Each organization will need to have a cloud service configured in order to extract text from images. As of v1.0, Libriscan only offers one functional service, [AWS Textract](https://aws.amazon.com/textract/). Additional providers could be implemented in the future.
 
 ### Word of Caution
-Running Libriscan requires you to create and manage your own cloud service provider account. If your organization does not have much institutional experience with this, it's important to become familiar with the provider handles access, security, and billing. 
+Running Libriscan requires you to create and manage your own cloud service provider account. If your organization does not have much institutional experience with this, it's important to become familiar with how the provider handles access, security, and billing. 
 
 Libriscan itself requires very minimal, low-risk privileges to operate, but securing your cloud account overall is especially important: a malicious actor who compromises an account can incur extremely high costs very quickly, and potentially gain access to other areas of your organizational infrastructure.
 
