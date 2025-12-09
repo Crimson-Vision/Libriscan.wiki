@@ -1,3 +1,12 @@
+## Backups
+It's easiest to just back up the entire `~/appdata` directory, since it is only used for persistent file storage. If you need per-file backup targets, here are the critical configuration and business data locations:
+- Docker: `compose.yaml`
+- Libriscan: In `~/appdata/libriscan`, the `.env` file, `db.sqlite3`, `gunicorn.conf.py`, and any uploaded media files. 
+- Caddy: `~/appdata/caddy/caddy/Caddyfile`
+- Huey: `~/appdata/libriscan/task_queue.db`, though the impact of not backing this up is small.
+
+Libriscan and Caddy have log files in their directories as well, which you may or may not choose to back up.
+
 ## Data Recovery
 In a disaster recovery scenario that involves data loss or requires a rebuild/replacement of the Docker host server, take the following steps once the server has been stabilized:
 
