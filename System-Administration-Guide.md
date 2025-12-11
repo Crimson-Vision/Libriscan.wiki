@@ -104,8 +104,9 @@ The key is composed of two pieces of data: the access key identifier, and its se
 <img width="auto" alt="image" src="https://github.com/user-attachments/assets/7a4a7743-d77e-48bd-b1cb-163c0f1a393a" />
 
 #### Add the key to a Cloud Service
-In the Libriscan application's Admin site, navigate to the Organization record this key is for. In the Cloud Service section, select 'Amazon Web Services' as the service. Enter the access key as the Client ID, and the secret key as the Client Secret. Save the page.
-<img width="1213" height="781" alt="image" src="https://github.com/user-attachments/assets/651bcd2a-a338-4b12-89fd-c70cb6dfd4ab" />
+In the Libriscan application's Admin site, navigate to the Cloud Services section and create a new record. Select the Organization you are configuring, and choose 'Amazon Web Services' as the service. Enter the access key as the Client ID, and the secret key as the Client Secret. Save the page.
+<img width="auto" alt="image" src="https://github.com/user-attachments/assets/0b3e2e53-6c23-4dc9-ab36-da07abd6a33b" />
+(Note that the key is not editable. If you need to change it in the future, you'll need to delete the cloud service record and add a new one for the organization.)
 
 The organization is now configured to use Textract, and can extract text from page images in the frontend.
 
