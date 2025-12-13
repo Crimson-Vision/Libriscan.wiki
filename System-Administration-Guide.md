@@ -137,8 +137,65 @@ In a disaster recovery scenario that involves data loss or requires a rebuild/re
 These steps will recreate the Libriscan system with a data state as of your current backup. The Libriscan database file is found within the appdata volume, so no user creation or permissions management is necessary as it would be in a new installation.
 This procedure is applicable in non-disaster scenarios as well, such as when migrating your Libriscan system to a new host server.
 
+## User Administration
+IT staff are responsible for onboarding/offboarding end users with their organizations. Individual IT staff working with Libriscan should have the "staff" setting checked on their user account, to grant access to the admin backend.
 
+### Role Types and Permissions
+A user must have a security role with an organization to see anything in its collection. There are three levels of access:
+- **Archivist:** Full control over the organization's records. Archivists have a Ready for Review tab as well to track documents in that status. Only archivists can create or edit a collection or series.
+- **Editor:** Can create and edit documents.
+- **Guest:** View-only access to collections.
 
+A user can only have one role at a time with each organization, but can have different roles in different organizations -- for example, someone can be an archivist at the APL and a guest at the BPL.
+
+Security roles must be set in the admin backend by IT staff.
+
+### How to Create a New User Account
+
+Access the admin portal at `/admin`. 
+
+1. From the Libriscan Admin dashboard, locate the BIBLIOS section in the left sidebar
+2. Find Users in the list (it will be highlighted in yellow when selected)
+3. Click the + Add button next to Users
+
+#### Fill in User Details
+
+On the "Add user" form, complete the following fields:
+
+* First name
+* Last name
+* Email address (this will be their login)
+* Set a password for the user. This is not a temporary password, so for security purposes it is recommended that you have the user initiate a password reset rather than providing the password to them.
+
+#### User Status:
+
+* Staff status: Check this box if the user should be able to log into the admin site. This will allow the user to create new users and manage other types of data.
+
+#### Groups (Optional):
+
+If the new user is part of the IT admin staff, it must have the “Libriscan Admin Staff” group assigned as well.
+* Select the Libriscan Admin Staff group from the "Available groups" list
+* Click the arrow button to move it to "Chosen groups"
+
+### Add a User Role
+
+At the bottom of the form, add any roles this user has.
+
+1. Organization: Select the organization the user will be associated with (e.g., Amesbury Public Library)
+1. Role: Select the appropriate role from the dropdown (e.g., Archivist, Editor)
+
+#### Save the User
+
+Click one of the save options:
+
+* SAVE: Saves the user role and returns to the user roles list
+* Save and add another: Saves and opens a new form to add another user role
+* Save and continue editing: Saves and keeps the current form open
+
+#### Additional Notes
+* Multiple Roles: A single user can have multiple roles across different organizations. Simply repeat Step 3 to add additional user roles.
+* Editing Users: To modify an existing user's information, go to the Users list and click the user's email address.
+* Remove All Groups/Permissions: Use the "Remove all groups" or "Remove all user permissions" options to quickly clear selections.
 
 
 
