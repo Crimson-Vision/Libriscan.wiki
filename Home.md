@@ -21,16 +21,16 @@ This manual is for:
 
 ### Hardware and Software Prerequisites
 - **Operating System:** macOS, Linux, or Windows.
-- **Python:** Version 3.8 or higher.
+- **Python:** Version 3.14 or higher.
 - **Database:** SQLite (default for small setups) or PostgreSQL/MySQL for larger deployments.
 - **Browser:** Modern web browser (e.g., Chrome, Firefox) for the interface.
 - **Dependencies:** Listed in `requirements.txt` (e.g., Django, Gunicorn).
 - **Optional:** Docker for containerized deployment; AWS account for Textract/Comprehend integration.
 
 ### Hosting and Deployment
-LibriScan is designed for cloud hosting (e.g., AWS EC2, LightSail, or Fargate) but can run locally. Estimated AWS costs: $10–$50/month for low-usage setups. Use HTTPS via Let’s Encrypt for secure access.
+LibriScan is designed for cloud hosting (e.g., AWS EC2, LightSail, or Fargate) but can run locally. Estimated AWS costs: $10–$20/month for low-usage setups.
 
-## Installation and Setup
+## Developer Setup
 
 ### Cloning the Repository
 Checkout the `stage` branch:
@@ -79,108 +79,6 @@ python manage.py runserver
 ```
 Access at `http://127.0.0.1:8000`.
 
-### Docker Deployment (Recommended for Production)
-LibriScan is delivered as a Docker container. Use Docker Compose to orchestrate the stack (including Gunicorn, Caddy/Nginx, and database). Pull the image from Docker Hub and run:
-```
-docker compose up -d
-```
-Configure environment variables for API keys (e.g., AWS Textract).
-
-## User Administration Guide
-
-This guide walks administrators through creating new user accounts and assigning user roles in the Libriscan Administration system, so that users can access one or more organizations and/or assist in the /admin section.
-
-### Role Types and Permissions
-A user must have a security role with an organization to see anything in its collection. There are three levels of access:
-- **Archivist:** Full control over the organization's records. Archivists have a Ready for Review tab as well to track documents in that status. Only archivists can create or edit a collection or series.
-- **Editor:** Can create and edit documents.
-- **Guest:** View-only access to collections.
-
-A user can only have one role at a time with each organization, but can have different roles in different organizations -- for example, someone can be an archivist at the APL and a guest at the BPL.
-
-Security roles must be set in the admin backend by IT staff.
-
-### How to Create a New User Account
-
-Access the admin portal at `/admin`. Navigate to "User Roles" and assign roles to users. A user can have multiple roles across entities.
-
-1. From the Libriscan Admin dashboard, locate the BIBLIOS section in the left sidebar
-2. Find Users in the list (it will be highlighted in yellow when selected)
-3. Click the + Add button next to Users
-
-#### Fill in User Details
-
-On the "Add user" form, complete the following fields:
-
-#### Basic Information:
-
-* First name: Enter the user's first name
-* Last name: Enter the user's last name
-* Email address: Enter the user's email address (this will be their login)
-
-#### Password Requirements:
-
-* Password: Enter a password that meets the following criteria:
-* Cannot be too similar to personal information
-* Must contain at least 8 characters
-* Cannot be a commonly used password
-* Cannot be entirely numeric
-* Password confirmation: Re-enter the same password for verification
-
-#### User Status:
-
-* Staff status: Check this box if the user should be able to log into the admin site. This will allow the user to create new users and manage other types of data.
-* Active: Check this box to designate the user as active (uncheck to disable the account instead of deleting)
-
-#### Groups (Optional):
-
-If the new user is part of the admin staff, it must have the “Libriscan Admin Staff” group assigned as well.
-* Select the Libriscan Admin Staff group from the "Available groups" list
-* Click the arrow button to move it to "Chosen groups"
-
-#### Save the User
-
-Once all required information is entered, click one of the save options at the bottom:
-
-* SAVE: Saves the user and returns to the user list
-* Save and add another: Saves the user and opens a new blank form
-* Save and continue editing: Saves the user and keeps the current form open for further editing
-
-### Add a User Role
-
-After creating the user account, you need to assign them a role within an organization.
-
-1. From the left sidebar, locate User roles under the BIBLIOS section
-2. Click the + Add button next to User roles. _Alternatively, you can click on "User roles" to view the list and then click the ADD USER ROLE button in the top right corner._
-
-#### Configure the User Role
-
-On the "Add user role" form
-
-1. User: Select the user account from the dropdown menu (e.g., user@domain.com)
-1. Organization: Select the organization the user will be associated with (e.g., Amesbury Public Library)
-1. Role: Select the appropriate role from the dropdown (e.g., Archivist, Editor)
-
-#### Save the User Role
-
-Click one of the save options:
-
-* SAVE: Saves the user role and returns to the user roles list
-* Save and add another: Saves and opens a new form to add another user role
-* Save and continue editing: Saves and keeps the current form open
-
-#### Additional Notes
-* Multiple Roles: A single user can have multiple roles across different organizations. Simply repeat Step 3 to add additional user roles.
-* Editing Users: To modify an existing user's information, go to the Users list and click the user's email address.
-* Editing User Roles: To modify existing user roles, go to the User Roles list and click on the role you want to change.
-* Remove All Groups/Permissions: Use the "Remove all groups" or "Remove all user permissions" options to quickly clear selections.
-
-#### Summary
-The complete workflow for adding a new user is:
-1. Login to /admin with admin credentials
-2. Create User Account: Navigate to Users > Add > Fill in details > Save
-3. Assign User Role: Navigate to User roles > Add > Select user, organization, and role > Save
-The user will now be able to log in with their email address and password and access resources based on their assigned role and organization.
 
 ## User Interface Overview
 
